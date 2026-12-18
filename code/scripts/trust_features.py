@@ -2,7 +2,7 @@
 KDD 2027 trust score: what predicts distrust at proteome scale (section 5.6 of the paper).
 
 Sequence features of the 21,826 unique human disordered regions (composition, charge, hydropathy, proline patterning,
-Mpipi-GG residue size, length and position) are related to the free score's crossing margin m of each region
+Mpipi-GG residue size, length and position) are related to the cap score's crossing margin m of each region
 (trust_gaivi/proteome_regions.csv). All model scores come from 5-fold cross-validation grouped by protein accession, so
 regions of one protein never sit in both training and test folds.
 
@@ -154,7 +154,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     seed, k = int(cfg['seed']), int(cfg['folds'])
     df = build(cfg, paths)
-    if cfg.get('target') == 'exact':   # robustness: relaxation crossing margin as the target instead of the free score's
+    if cfg.get('target') == 'exact':   # robustness: relaxation crossing margin as the target instead of the cap score's
         ex = pd.read_csv(os.path.join(paths['results_root'], cfg['exact_table']))
         ex = ex[ex.set == 'proteome'][['name', 'margin_relax']]
         df = df.merge(ex, on='name', how='inner')

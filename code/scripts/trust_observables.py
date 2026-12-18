@@ -1,16 +1,16 @@
 """
-KDD 2027 trust score: the same free and exact scores for the end-to-end distance (ree) and asphericity (delta), next to
+KDD 2027 trust score: the same cap and relaxation scores for the end-to-end distance (ree) and asphericity (delta), next to
 the radius of gyration (rg), from the samples already generated (section 5.7).
 
   heldout   1,007 labeled regions. Observables from the STARLING distance maps (sresp.observables.geometry_from_maps, the
             definitions of the Mpipi-GG analysis), H and the capped H from the milestone 1 cache, relaxed frames from
             GAIVI_TRUST_RELAX v2. Labels: the simulated responses of E1/profile_confirmatory (|chi| > 2 SE).
   proteome  21,826 human regions. Distance maps were not kept, so observables come from the stored 3D coordinates
-            (STARLING's own MDS of the maps) and, for the exact score, from the relaxed coordinates. The held-out pass
+            (STARLING's own MDS of the maps) and, for the relaxation score, from the relaxed coordinates. The held-out pass
             reports how closely the coordinate route reproduces the map route.
 
 For observable A: raw response chi(A, H), capped response chi(A, H capped at 1 kT), crossing margin
-m = -sign(raw) * cap / SE(cap) (20-block jackknife), and the same with the relaxed frames for the exact score.
+m = -sign(raw) * cap / SE(cap) (20-block jackknife), and the same with the relaxed frames for the relaxation score.
 
     python scripts/trust_observables.py --config configs/kdd27/trust_observables.yaml --stage heldout|proteome|summarize
 Writes <results_root>/<out_dir>/{heldout.csv, proteome.csv, summary.json}.
